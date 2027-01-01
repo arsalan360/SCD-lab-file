@@ -1,0 +1,256 @@
+{
+  "skills": [
+    {"skill_id": 1, "name": "Python", "category": "Programming Language"},
+    {"skill_id": 2, "name": "Java", "category": "Programming Language"},
+    {"skill_id": 3, "name": "C++", "category": "Programming Language"},
+    {"skill_id": 4, "name": "C#", "category": "Programming Language"},
+    {"skill_id": 5, "name": "JavaScript", "category": "Programming Language"},
+    {"skill_id": 6, "name": "SQL", "category": "Database"},
+    {"skill_id": 7, "name": "HTML", "category": "Web"},
+    {"skill_id": 8, "name": "CSS", "category": "Web"},
+    {"skill_id": 9, "name": "Flask", "category": "Web Framework"},
+    {"skill_id": 10, "name": "Django", "category": "Web Framework"},
+    {"skill_id": 11, "name": "React", "category": "Web Framework"},
+    {"skill_id": 12, "name": "Node.js", "category": "Web Framework"},
+    {"skill_id": 13, "name": "SQLite", "category": "Database"},
+    {"skill_id": 14, "name": "PostgreSQL", "category": "Database"},
+    {"skill_id": 15, "name": "MongoDB", "category": "Database"},
+    {"skill_id": 16, "name": "REST API", "category": "Web"},
+    {"skill_id": 17, "name": "Git", "category": "DevOps"},
+    {"skill_id": 18, "name": "Docker", "category": "DevOps"},
+    {"skill_id": 19, "name": "Linux", "category": "DevOps"},
+    {"skill_id": 20, "name": "AWS", "category": "Cloud"},
+    {"skill_id": 21, "name": "Pandas", "category": "Data Science"},
+    {"skill_id": 22, "name": "NumPy", "category": "Data Science"},
+    {"skill_id": 23, "name": "Machine Learning", "category": "AI"},
+    {"skill_id": 24, "name": "TensorFlow", "category": "AI"},
+    {"skill_id": 25, "name": "Excel", "category": "Analytics"},
+    {"skill_id": 26, "name": "TypeScript", "category": "Programming Language"},
+    {"skill_id": 27, "name": "Communication", "category": "Soft Skill"},
+    {"skill_id": 28, "name": "Problem Solving", "category": "Soft Skill"},
+    {"skill_id": 29, "name": "Teamwork", "category": "Soft Skill"}
+  ],
+  "users": [
+    {
+      "user_id": 1,
+      "name": "Imran Siddiqui",
+      "email": "imran.siddiqui@jobportal.pk",
+      "password": "admin@123",
+      "role": "Administrator"
+    },
+    {
+      "user_id": 2,
+      "name": "Sara Malik",
+      "email": "sara.malik@technova.pk",
+      "password": "sara@123",
+      "role": "Recruiter",
+      "company": "TechNova Solutions"
+    },
+    {
+      "user_id": 3,
+      "name": "Kamran Qureshi",
+      "email": "kamran@databridge.pk",
+      "password": "kamran@123",
+      "role": "Recruiter",
+      "company": "DataBridge Analytics"
+    },
+    {
+      "user_id": 4,
+      "name": "Hamza Ali",
+      "email": "hamza.ali@example.com",
+      "password": "hamza@123",
+      "role": "Candidate"
+    },
+    {
+      "user_id": 5,
+      "name": "Ayesha Khan",
+      "email": "ayesha.khan@example.com",
+      "password": "ayesha@123",
+      "role": "Candidate"
+    },
+    {
+      "user_id": 6,
+      "name": "Bilal Ahmed",
+      "email": "bilal.ahmed@example.com",
+      "password": "bilal@123",
+      "role": "Candidate"
+    },
+    {
+      "user_id": 7,
+      "name": "Fatima Noor",
+      "email": "fatima.noor@example.com",
+      "password": "fatima@123",
+      "role": "Candidate"
+    },
+    {
+      "user_id": 8,
+      "name": "Usman Tariq",
+      "email": "usman.tariq@example.com",
+      "password": "usman@123",
+      "role": "Candidate"
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": 101,
+      "title": "Junior Python Developer",
+      "company": "TechNova Solutions",
+      "location": "Karachi",
+      "job_type": "Full-time",
+      "deadline": "2026-12-15",
+      "posted_by": 2,
+      "required_skills": ["Python", "SQL", "Git", "Flask"]
+    },
+    {
+      "job_id": 102,
+      "title": "Full Stack Web Developer",
+      "company": "TechNova Solutions",
+      "location": "Remote",
+      "job_type": "Full-time",
+      "deadline": "2026-12-31",
+      "posted_by": 2,
+      "required_skills": ["JavaScript", "React", "Node.js", "MongoDB", "Git"]
+    },
+    {
+      "job_id": 103,
+      "title": "Data Analyst",
+      "company": "DataBridge Analytics",
+      "location": "Lahore",
+      "job_type": "Full-time",
+      "deadline": "2026-12-20",
+      "posted_by": 3,
+      "required_skills": ["Python", "SQL", "Pandas", "NumPy", "Excel"]
+    },
+    {
+      "job_id": 104,
+      "title": "Machine Learning Engineer",
+      "company": "DataBridge Analytics",
+      "location": "Karachi",
+      "job_type": "Full-time",
+      "deadline": "2027-01-10",
+      "posted_by": 3,
+      "required_skills": ["Python", "Pandas", "NumPy", "Machine Learning", "TensorFlow", "Docker"]
+    },
+    {
+      "job_id": 105,
+      "title": "Backend Developer (Django)",
+      "company": "TechNova Solutions",
+      "location": "Islamabad",
+      "job_type": "Full-time",
+      "deadline": "2027-01-15",
+      "posted_by": 2,
+      "required_skills": ["Python", "Django", "PostgreSQL", "Docker", "REST API"]
+    },
+    {
+      "job_id": 106,
+      "title": "Software Engineering Intern",
+      "company": "TechNova Solutions",
+      "location": "Karachi",
+      "job_type": "Internship",
+      "deadline": "2026-12-10",
+      "posted_by": 2,
+      "required_skills": ["Python", "Git", "HTML", "CSS", "Communication"]
+    }
+  ],
+  "resumes": [
+    {
+      "resume_id": 501,
+      "candidate_id": 4,
+      "file_name": "hamza_ali_cv.pdf",
+      "raw_text": [
+        "HAMZA ALI",
+        "Email: hamza.ali@example.com | Karachi, Pakistan",
+        "",
+        "EDUCATION",
+        "BS Software Engineering, UIT University (2022-2026)",
+        "",
+        "SKILLS",
+        "Python, Flask, SQLite, HTML, CSS, Git, Problem Solving",
+        "",
+        "EXPERIENCE",
+        "Junior Web Developer (Part-time) - 1 year building small business websites",
+        "Web Development Intern - 6 months creating Flask dashboards",
+        "",
+        "PROJECTS",
+        "Library Management System (Flask + SQLite)"
+      ]
+    },
+    {
+      "resume_id": 502,
+      "candidate_id": 5,
+      "file_name": "ayesha_khan_cv.pdf",
+      "raw_text": [
+        "AYESHA KHAN",
+        "Email: ayesha.khan@example.com | Lahore, Pakistan",
+        "",
+        "EDUCATION",
+        "Master's in Data Science, LUMS (2021-2023)",
+        "",
+        "SKILLS",
+        "Python, SQL, Pandas, NumPy, Machine Learning, TensorFlow, Excel, Docker, Git, Communication",
+        "",
+        "EXPERIENCE",
+        "Data Scientist - 3 years building forecasting pipelines",
+        "Analytics Intern - 6 months",
+        "",
+        "PROJECTS",
+        "Customer Churn Predictor, Sales Dashboard, Retail Demand Forecasting"
+      ]
+    },
+    {
+      "resume_id": 503,
+      "candidate_id": 6,
+      "file_name": "bilal_ahmed_cv.pdf",
+      "raw_text": [
+        "BILAL AHMED",
+        "Email: bilal.ahmed@example.com | Karachi, Pakistan",
+        "",
+        "EDUCATION",
+        "Bachelor of Science in Computer Science, FAST-NUCES (2020-2024)",
+        "",
+        "SKILLS",
+        "JavaScript, TypeScript, React, Node.js, MongoDB, HTML, CSS, REST API, Git, Teamwork",
+        "",
+        "EXPERIENCE",
+        "Full Stack Developer - 2 years building MERN applications",
+        "",
+        "PROJECTS",
+        "E-Commerce Storefront, Real-Time Chat Portal"
+      ]
+    },
+    {
+      "resume_id": 504,
+      "candidate_id": 7,
+      "file_name": "fatima_noor_cv.pdf",
+      "raw_text": [
+        "FATIMA NOOR",
+        "Email: fatima.noor@example.com | Karachi, Pakistan",
+        "",
+        "SKILLS",
+        "HTML, CSS, Communication"
+      ]
+    },
+    {
+      "resume_id": 505,
+      "candidate_id": 8,
+      "file_name": "usman_tariq_cv.pdf",
+      "raw_text": [
+        "USMAN TARIQ",
+        "Email: usman.tariq@example.com | Islamabad, Pakistan",
+        "",
+        "EDUCATION",
+        "Master of Computer Science, NUST (2019-2021)",
+        "",
+        "SKILLS",
+        "Python, Django, Flask, PostgreSQL, SQL, REST API, Docker, Linux, AWS, Git, Problem Solving, Teamwork",
+        "",
+        "EXPERIENCE",
+        "Senior Backend Engineer - 4 years leading API architecture",
+        "Software Engineer - 1 year maintaining cloud services",
+        "",
+        "PROJECTS",
+        "Multi-Tenant SaaS Billing Engine, Distributed Task Queue, University Portal API"
+      ]
+    }
+  ]
+}
