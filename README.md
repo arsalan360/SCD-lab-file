@@ -49,6 +49,7 @@ SCD-lab-file/
 ├── README.md                                   # Complete lab portfolio overview
 ├── project/
 │   └── google-drive-ai-enhanced/
+│       ├── Project_Report_Google_Drive_Replica.pdf  # 11-page CSE-301 Project Report
 │       └── README.md                           # Link & clone note for Google Drive AI Enhanced project
 ├── Smart-Timetable-Generator/                  # Lab 12 Python solution (stdlib only, 13/13 unittest OK)
 │   ├── README.md
