@@ -7,9 +7,10 @@
 
 ---
 
-## GitHub Repository Link
+## GitHub Repository Links
 
-**Repository URL:** [https://github.com/arsalan360/SCD-lab-files](https://github.com/arsalan360/SCD-lab-files)
+- **Lab Files Repository:** [https://github.com/arsalan360/SCD-lab-files](https://github.com/arsalan360/SCD-lab-files)
+- **Project Repository:** [https://github.com/arsalan360/google-drive-ai-enhanced](https://github.com/arsalan360/google-drive-ai-enhanced)
 
 ---
 
@@ -17,10 +18,13 @@
 
 ```text
 SCD-lab-files/
-├── README.md                              # Project & lab portfolio overview
+├── README.md                              # Complete lab portfolio overview
+├── project/
+│   └── google-drive-ai-enhanced/
+│       └── README.md                      # Link & clone guide for Google Drive AI Enhanced project
 ├── Smart-Timetable-Generator/             # Lab 12 Python solution (stdlib only, 13 unittest cases)
 ├── labs/
-│   ├── CSE-301_All_Labs_24SP-042-SE.pdf   # Single combined PDF (Title Page + Solution for each lab)
+│   ├── CSE-301_All_Labs_24SP-042-SE.pdf   # Single combined PDF (Title Page + Solution per lab)
 │   ├── Lab-01/Lab_01_24SP-042-SE.pdf      # Requirements Gathering & Elicitation
 │   ├── Lab-02/Lab_02_24SP-042-SE.pdf      # Project Planning, Charter, Risks & Gantt Chart
 │   ├── Lab-03/Lab_03_24SP-042-SE.pdf      # Procedural & OOP (Markdown Parser + Resume Analyzer)
@@ -32,7 +36,7 @@ SCD-lab-files/
 │   ├── Lab-09/Lab_09_24SP-042-SE.pdf      # Test-Driven Development & Python unittest
 │   ├── Lab-11-GitHub/
 │   │   ├── Lab_11_GitHub_Manual.pdf       # Original GitHub lab manual
-│   │   └── README.md                      # This GitHub lab summary & repository link
+│   │   └── README.md                      # This GitHub lab summary & repository links
 │   └── Lab-12-Smart-Timetable-Generator/
 │       ├── Lab_12_Specification.pdf       # Original Lab #12 specification PDF
 │       └── project/                       # Complete Python project copy
@@ -57,7 +61,7 @@ SCD-lab-files/
 3. **Stage, Commit, and Push Lab Files:**
    ```bash
    git add .
-   git commit -m "Add CSE-301 Labs 01-12, combined PDF, and Smart Timetable Generator"
+   git commit -m "Add CSE-301 Labs 01-12, combined PDF, and project folder"
    git push --set-upstream origin add-all-labs
    ```
 4. **Sync `main` Branch:** Create or update files on GitHub `main`, then switch and pull:
