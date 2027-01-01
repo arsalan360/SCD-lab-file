@@ -9,15 +9,16 @@
 
 ## GitHub Repository Links
 
-- **Lab Files Repository:** [https://github.com/arsalan360/SCD-lab-files](https://github.com/arsalan360/SCD-lab-files)
-- **Project Repository:** [https://github.com/arsalan360/google-drive-ai-enhanced](https://github.com/arsalan360/google-drive-ai-enhanced)
+- **All Lab Files Repository:** [https://github.com/arsalan360/SCD-lab-file](https://github.com/arsalan360/SCD-lab-file)
+- **Lab 10 Repository (UIT University Portal):** [https://github.com/arsalan360/lab-10-Uit-University-Portal](https://github.com/arsalan360/lab-10-Uit-University-Portal)
+- **Project Repository (Google Drive AI Enhanced):** [https://github.com/arsalan360/google-drive-ai-enhanced](https://github.com/arsalan360/google-drive-ai-enhanced)
 
 ---
 
 ## Repository Contents
 
 ```text
-SCD-lab-files/
+SCD-lab-file/
 ├── README.md                              # Complete lab portfolio overview
 ├── project/
 │   └── google-drive-ai-enhanced/
@@ -34,16 +35,15 @@ SCD-lab-files/
 │   ├── Lab-07/Lab_07_24SP-042-SE.pdf      # Concurrent Programming (Threads & Processes)
 │   ├── Lab-08/Lab_08_24SP-042-SE.pdf      # Abstract Data Types (Matrix, SparseMatrix, Undo/Redo)
 │   ├── Lab-09/Lab_09_24SP-042-SE.pdf      # Test-Driven Development & Python unittest
+│   ├── Lab-10-UIT-University-Portal/      # Cloned Lab 10 UIT University Student Portal app
 │   ├── Lab-11-GitHub/
 │   │   ├── Lab_11_GitHub_Manual.pdf       # Original GitHub lab manual
 │   │   └── README.md                      # This GitHub lab summary & repository links
 │   └── Lab-12-Smart-Timetable-Generator/
 │       ├── Lab_12_Specification.pdf       # Original Lab #12 specification PDF
 │       └── project/                       # Complete Python project copy
-└── src/                                   # Interactive React + Express web preview of Lab 12
+└── src/                                   # Optional React + Express web preview of Lab 12
 ```
-
-*(Note: Lab 10 was not included in the uploaded lab files.)*
 
 ---
 
@@ -51,8 +51,8 @@ SCD-lab-files/
 
 1. **Clone Repository Locally:**
    ```bash
-   git clone https://github.com/arsalan360/SCD-lab-files.git
-   cd SCD-lab-files
+   git clone https://github.com/arsalan360/SCD-lab-file.git
+   cd SCD-lab-file
    ```
 2. **Create a Feature Branch:**
    ```bash

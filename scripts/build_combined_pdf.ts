@@ -1,24 +1,27 @@
 /**
  * Builds the single combined CSE-301 labs PDF starting directly with Lab 01's
- * title page (NO extra cover page). Each lab's title page is immediately followed
- * by its solution pages. Generated Lab 11 and Lab 12 pages match the official
- * UIT University Word lab template (white page, Times New Roman, black-bordered
- * tables, plain bordered light-gray code boxes, standard footer).
- *
- * Usage: npx tsx scripts/build_combined_pdf.ts [labsRepoUrl] [projectRepoUrl]
+ * title page (NO extra cover page).
+ * - Fills missing Student Name & Student ID on Lab 07 and Lab 09 title pages.
+ * - Includes Lab 10 (UIT University Student Portal) with repo link & modules.
+ * - Includes Lab 11 (Using GitHub) with SCD-lab-file, Lab 10, and project links.
+ * - Removes the mislabeled original Lab 12 title page (old page 104).
+ * - Generated pages match the official UIT University Word lab template.
  */
 import fs from 'fs';
 import path from 'path';
-import {PDFDocument} from 'pdf-lib';
+import {PDFDocument, rgb, StandardFonts} from 'pdf-lib';
 import {jsPDF} from 'jspdf';
 import autoTable from 'jspdf-autotable';
 
 const OUTPUT_PUBLIC = 'public/CSE-301_All_Labs_24SP-042-SE.pdf';
 const OUTPUT_LABS = 'labs/CSE-301_All_Labs_24SP-042-SE.pdf';
-const LABS_REPO_URL =
-  process.argv[2]?.trim() || 'https://github.com/arsalan360/SCD-lab-files';
-const PROJECT_REPO_URL =
-  process.argv[3]?.trim() || 'https://github.com/arsalan360/google-drive-ai-enhanced';
+
+const LABS_REPO_URL = 'https://github.com/arsalan360/SCD-lab-file';
+const LAB10_REPO_URL = 'https://github.com/arsalan360/lab-10-Uit-University-Portal';
+const PROJECT_REPO_URL = 'https://github.com/arsalan360/google-drive-ai-enhanced';
+
+const STUDENT_NAME = 'M. Arsalan Usmani';
+const STUDENT_ID = '24SP-042-SE';
 
 const HEADER_GRAY: [number, number, number] = [235, 235, 235];
 const CODE_BG: [number, number, number] = [248, 248, 248];
@@ -29,6 +32,7 @@ interface LabExtractSpec {
   label: string;
   source: string;
   pages: number[]; // 1-based page numbers
+  stampStudentInfo?: {nameY: number; idY: number};
 }
 
 function range(from: number, to: number): number[] {
@@ -79,6 +83,7 @@ const EXTRACTED_LABS: LabExtractSpec[] = [
     label: 'Lab 07',
     source: 'public/assets/aistudio/24sp-042-se_lab_07_db657f64.pdf',
     pages: [1, ...range(9, 12)],
+    stampStudentInfo: {nameY: 389, idY: 360},
   },
   {
     id: 'lab08',
@@ -91,6 +96,7 @@ const EXTRACTED_LABS: LabExtractSpec[] = [
     label: 'Lab 09',
     source: 'public/assets/aistudio/24sp-042-se_lab_09_3c1f99f7.pdf',
     pages: [1, 8, 9, 11, 13],
+    stampStudentInfo: {nameY: 404, idY: 375},
   },
 ];
 
@@ -107,37 +113,11 @@ function applyLabChrome(doc: jsPDF, labHeader: string) {
   doc.text('CSE-301 Software Construction and Development', 22, H - 17);
 }
 
-function drawCodeBox(
-  doc: jsPDF,
-  x: number,
-  y: number,
-  w: number,
-  lines: string[],
-  fontSize: number,
-  lineHeight: number,
-): number {
-  const boxH = lines.length * lineHeight + 6;
-  doc.setFillColor(...CODE_BG);
-  doc.setDrawColor(...CODE_BORDER);
-  doc.setLineWidth(0.25);
-  doc.rect(x, y, w, boxH, 'FD');
-  doc.setFont('courier', 'normal');
-  doc.setFontSize(fontSize);
-  doc.setTextColor(0, 0, 0);
-  lines.forEach((line, idx) => {
-    doc.text(line, x + 3, y + 4.5 + idx * lineHeight);
-  });
-  return y + boxH;
-}
-
-function buildLab11Bytes(): Uint8Array {
-  const doc = new jsPDF({unit: 'mm', format: 'a4'});
+function drawTitlePage(doc: jsPDF, labHeader: string, labTitle: string, objective: string) {
   const W = doc.internal.pageSize.getWidth();
   const M = 22;
   const CW = W - M * 2;
-
-  // ---- Page 1: Exact UIT University Title Page for Lab 11 ----
-  applyLabChrome(doc, 'Lab # 11');
+  applyLabChrome(doc, labHeader);
 
   doc.setFont('times', 'bold');
   doc.setFontSize(17);
@@ -150,13 +130,11 @@ function buildLab11Bytes(): Uint8Array {
   doc.text('Fall 2026', W / 2, 90, {align: 'center'});
 
   doc.setFontSize(16);
-  doc.text('Lab 11', W / 2, 114, {align: 'center'});
+  doc.text(labTitle, W / 2, 114, {align: 'center'});
 
   doc.setFont('times', 'bold');
   doc.setFontSize(11);
-  const objText =
-    'Objective: Learn version control and collaborative software development using Git and GitHub (repository creation, cloning, branching, commits, pull requests, and merging).';
-  doc.text(doc.splitTextToSize(objText, CW), M, 134);
+  doc.text(doc.splitTextToSize(objective, CW), M, 134);
 
   doc.text('Student Information', M, 152);
   autoTable(doc, {
@@ -173,8 +151,8 @@ function buildLab11Bytes(): Uint8Array {
     },
     columnStyles: {0: {cellWidth: 72}, 1: {cellWidth: CW - 72}},
     body: [
-      ['Student Name', 'M. Arsalan Usmani'],
-      ['Student ID', '24SP-042-SE'],
+      ['Student Name', STUDENT_NAME],
+      ['Student ID', STUDENT_ID],
       ['Date', '01-01-2027'],
     ],
   });
@@ -202,8 +180,169 @@ function buildLab11Bytes(): Uint8Array {
       ['Signature', ''],
     ],
   });
+}
 
-  // ---- Page 2: Lab 11 Solution (official Word-style layout) ----
+function drawCodeBox(
+  doc: jsPDF,
+  x: number,
+  y: number,
+  w: number,
+  lines: string[],
+  fontSize: number,
+  lineHeight: number,
+): number {
+  const boxH = lines.length * lineHeight + 6;
+  doc.setFillColor(...CODE_BG);
+  doc.setDrawColor(...CODE_BORDER);
+  doc.setLineWidth(0.25);
+  doc.rect(x, y, w, boxH, 'FD');
+  doc.setFont('courier', 'normal');
+  doc.setFontSize(fontSize);
+  doc.setTextColor(0, 0, 0);
+  lines.forEach((line, idx) => {
+    doc.text(line, x + 3, y + 4.5 + idx * lineHeight);
+  });
+  return y + boxH;
+}
+
+function buildLab10Bytes(): Uint8Array {
+  const doc = new jsPDF({unit: 'mm', format: 'a4'});
+  const W = doc.internal.pageSize.getWidth();
+  const M = 22;
+  const CW = W - M * 2;
+
+  // Page 1: Lab 10 Title Page (exact UIT University Word template)
+  drawTitlePage(
+    doc,
+    'Lab # 10',
+    'Lab 10',
+    'Objective: Design and implement a redesigned UIT University Student Portal web application (UIT University 2050 Student Nexus) using modular React, TypeScript, and Vite components.',
+  );
+
+  // Page 2: Lab 10 Solution Page
+  doc.addPage();
+  applyLabChrome(doc, 'Lab # 10');
+
+  doc.setFont('times', 'bold');
+  doc.setFontSize(14);
+  doc.text('LAB #10 — SOLUTION', W / 2, 31, {align: 'center'});
+  doc.setFontSize(11.5);
+  doc.text('UIT University 2050 Student Nexus (Student Portal)', W / 2, 38, {align: 'center'});
+
+  doc.setFont('times', 'bold');
+  doc.setFontSize(11.5);
+  doc.text('1. Repository Details', M, 50);
+
+  autoTable(doc, {
+    startY: 53,
+    margin: {left: M, right: M},
+    theme: 'grid',
+    headStyles: {
+      fillColor: HEADER_GRAY,
+      textColor: [0, 0, 0],
+      font: 'times',
+      fontStyle: 'bold',
+      fontSize: 9.5,
+      lineColor: [0, 0, 0],
+      lineWidth: 0.25,
+    },
+    bodyStyles: {
+      font: 'times',
+      fontSize: 9.3,
+      textColor: [0, 0, 0],
+      lineColor: [0, 0, 0],
+      lineWidth: 0.25,
+      cellPadding: 2.8,
+    },
+    columnStyles: {0: {cellWidth: 46, fontStyle: 'bold'}, 1: {cellWidth: CW - 46, font: 'courier', fontSize: 8.6}},
+    head: [['Item', 'Value']],
+    body: [
+      ['Lab 10 GitHub Repo', LAB10_REPO_URL],
+      ['All Labs Repo', LABS_REPO_URL],
+      ['Local Folder Path', 'labs/Lab-10-UIT-University-Portal/'],
+      ['Tech Stack', 'React, TypeScript, Vite, Tailwind CSS'],
+    ],
+  });
+
+  let y = (doc as unknown as {lastAutoTable: {finalY: number}}).lastAutoTable.finalY + 9;
+  doc.setFont('times', 'bold');
+  doc.setFontSize(11.5);
+  doc.text('2. Implemented Portal Modules (src/components/)', M, y);
+
+  autoTable(doc, {
+    startY: y + 3,
+    margin: {left: M, right: M},
+    theme: 'grid',
+    headStyles: {
+      fillColor: HEADER_GRAY,
+      textColor: [0, 0, 0],
+      font: 'times',
+      fontStyle: 'bold',
+      fontSize: 9.2,
+      lineColor: [0, 0, 0],
+      lineWidth: 0.25,
+    },
+    bodyStyles: {
+      font: 'times',
+      fontSize: 8.9,
+      textColor: [0, 0, 0],
+      lineColor: [0, 0, 0],
+      lineWidth: 0.25,
+      cellPadding: 2.3,
+    },
+    columnStyles: {0: {cellWidth: 58, font: 'courier', fontSize: 8.2}, 1: {cellWidth: CW - 58}},
+    head: [['Component', 'Purpose']],
+    body: [
+      ['OverviewTab.tsx', 'Dashboard overview and student summary metrics.'],
+      ['CoursesTab.tsx', 'Enrolled courses list and course details.'],
+      ['TimetableTab.tsx', 'Weekly academic timetable display.'],
+      ['AttendanceTab.tsx', 'Course-wise attendance tracking view.'],
+      ['GradesTab.tsx', 'Semester grades and academic performance view.'],
+      ['FeeLedgerTab.tsx', 'Student fee ledger and payment status.'],
+      ['AcademicServicesTab.tsx', 'Requests and digital academic services panel.'],
+      ['CyberIdModal.tsx', 'Digital student ID card modal.'],
+      ['ExamPassModal.tsx', 'Digital examination admit pass modal.'],
+      ['LegacyComparisonModal.tsx', 'Comparison between legacy and redesigned UIT portals.'],
+    ],
+  });
+
+  y = (doc as unknown as {lastAutoTable: {finalY: number}}).lastAutoTable.finalY + 9;
+  doc.setFont('times', 'bold');
+  doc.setFontSize(11.5);
+  doc.text('3. Run Instructions', M, y);
+
+  drawCodeBox(
+    doc,
+    M,
+    y + 3,
+    CW,
+    [
+      'cd labs/Lab-10-UIT-University-Portal',
+      'npm install',
+      'npm run dev',
+    ],
+    8.5,
+    5.0,
+  );
+
+  return new Uint8Array(doc.output('arraybuffer'));
+}
+
+function buildLab11Bytes(): Uint8Array {
+  const doc = new jsPDF({unit: 'mm', format: 'a4'});
+  const W = doc.internal.pageSize.getWidth();
+  const M = 22;
+  const CW = W - M * 2;
+
+  // Page 1: Exact UIT University Title Page for Lab 11
+  drawTitlePage(
+    doc,
+    'Lab # 11',
+    'Lab 11',
+    'Objective: Learn version control and collaborative software development using Git and GitHub (repository creation, cloning, branching, commits, pull requests, and merging).',
+  );
+
+  // Page 2: Lab 11 Solution (exact Word-style layout)
   doc.addPage();
   applyLabChrome(doc, 'Lab # 11');
 
@@ -222,23 +361,24 @@ function buildLab11Bytes(): Uint8Array {
       textColor: [0, 0, 0],
       font: 'times',
       fontStyle: 'bold',
-      fontSize: 10,
+      fontSize: 9.5,
       lineColor: [0, 0, 0],
       lineWidth: 0.25,
     },
     bodyStyles: {
       font: 'times',
-      fontSize: 10,
+      fontSize: 9.3,
       textColor: [0, 0, 0],
       lineColor: [0, 0, 0],
       lineWidth: 0.25,
-      cellPadding: 3,
+      cellPadding: 2.6,
     },
-    columnStyles: {0: {cellWidth: 48, fontStyle: 'bold'}, 1: {cellWidth: CW - 48, font: 'courier', fontSize: 9}},
+    columnStyles: {0: {cellWidth: 46, fontStyle: 'bold'}, 1: {cellWidth: CW - 46, font: 'courier', fontSize: 8.6}},
     head: [['Repository', 'URL']],
     body: [
-      ['Lab Files Repository', LABS_REPO_URL],
-      ['Project Repository', PROJECT_REPO_URL],
+      ['All Lab Files Repo', LABS_REPO_URL],
+      ['Lab 10 Portal Repo', LAB10_REPO_URL],
+      ['Project Repo', PROJECT_REPO_URL],
     ],
   });
 
@@ -256,25 +396,25 @@ function buildLab11Bytes(): Uint8Array {
       textColor: [0, 0, 0],
       font: 'times',
       fontStyle: 'bold',
-      fontSize: 9.5,
+      fontSize: 9.2,
       lineColor: [0, 0, 0],
       lineWidth: 0.25,
     },
     bodyStyles: {
       font: 'times',
-      fontSize: 9.3,
+      fontSize: 9.0,
       textColor: [0, 0, 0],
       lineColor: [0, 0, 0],
       lineWidth: 0.25,
-      cellPadding: 2.5,
+      cellPadding: 2.3,
     },
     columnStyles: {0: {cellWidth: 16}, 1: {cellWidth: 38, fontStyle: 'bold'}, 2: {cellWidth: CW - 54}},
     head: [['Step', 'Task', 'Command / Action']],
     body: [
-      ['1', 'Create Repository', 'Created Public GitHub repository SCD-lab-files with README.md and .gitignore.'],
-      ['2', 'Clone Repository', 'git clone https://github.com/arsalan360/SCD-lab-files.git && cd SCD-lab-files'],
+      ['1', 'Create Repository', 'Created Public GitHub repository SCD-lab-file with README.md and .gitignore.'],
+      ['2', 'Clone Repository', 'git clone https://github.com/arsalan360/SCD-lab-file.git && cd SCD-lab-file'],
       ['3', 'Create Branch', 'git checkout -b add-all-labs'],
-      ['4', 'Add Labs & Project', 'Added Labs 01-09, Lab 11, Lab 12 Python solution, combined PDF, and project link.'],
+      ['4', 'Add Labs & Project', 'Added Labs 01-12, combined PDF, Lab 10 Portal app, and project reference.'],
       ['5', 'Commit & Push', 'git add . && git commit -m "Add CSE-301 labs and project" && git push --set-upstream origin add-all-labs'],
       ['6', 'Sync Main Branch', 'Updated main on GitHub web UI, then git checkout main && git pull origin main'],
       ['7', 'Merge via PR', 'Created Pull Request (base: main <- compare: add-all-labs), confirmed merge & pulled.'],
@@ -287,7 +427,7 @@ function buildLab11Bytes(): Uint8Array {
   doc.text('2. Repository Structure', M, y);
 
   const treeLines = [
-    'SCD-lab-files/',
+    'SCD-lab-file/',
     '|-- README.md                              # Complete lab portfolio overview',
     '|-- project/',
     '|   `-- google-drive-ai-enhanced/README.md # Link to google-drive-ai-enhanced repo',
@@ -295,20 +435,21 @@ function buildLab11Bytes(): Uint8Array {
     '|-- labs/',
     '|   |-- CSE-301_All_Labs_24SP-042-SE.pdf   # Single combined PDF (Title + Solution)',
     '|   |-- Lab-01/ ... Lab-09/                # Individual lab PDFs (Labs 01 to 09)',
+    '|   |-- Lab-10-UIT-University-Portal/      # Cloned Lab 10 Student Portal app',
     '|   |-- Lab-11-GitHub/                     # GitHub lab manual + README with links',
     '|   `-- Lab-12-Smart-Timetable-Generator/  # Lab 12 spec PDF + Python project copy',
     '`-- src/                                   # Optional web preview (Lab 12)',
   ];
-  y = drawCodeBox(doc, M, y + 3, CW, treeLines, 7.6, 4.1) + 9;
+  y = drawCodeBox(doc, M, y + 3, CW, treeLines, 7.5, 3.95) + 8;
 
   doc.setFont('times', 'bold');
   doc.setFontSize(11.5);
   doc.text('3. Note', M, y);
   doc.setFont('times', 'normal');
-  doc.setFontSize(10);
+  doc.setFontSize(9.8);
   const noteText =
-    'All completed lab files and the Smart University Timetable Generator project are organized under SCD-lab-files. The course project repository is linked at https://github.com/arsalan360/google-drive-ai-enhanced (Lab 10 was not included in the uploaded lab files).';
-  doc.text(doc.splitTextToSize(noteText, CW), M, y + 5.5);
+    'All labs (01-12) and the Smart University Timetable Generator are saved inside https://github.com/arsalan360/SCD-lab-file, with Lab 10 linked to https://github.com/arsalan360/lab-10-Uit-University-Portal and the course project linked to https://github.com/arsalan360/google-drive-ai-enhanced.';
+  doc.text(doc.splitTextToSize(noteText, CW), M, y + 5.2);
 
   return new Uint8Array(doc.output('arraybuffer'));
 }
@@ -327,25 +468,28 @@ function buildLab12SolutionBytes(): Uint8Array {
 
   doc.setFont('times', 'bold');
   doc.setFontSize(14);
-  doc.text('LAB #12 — SOLUTION', W / 2, 31, {align: 'center'});
+  doc.text('LAB #12 — SOLUTION', W / 2, 30, {align: 'center'});
   doc.setFontSize(11.5);
-  doc.text('Smart University Timetable Generator (Python 3.11+)', W / 2, 38, {align: 'center'});
+  doc.text('Smart University Timetable Generator (Python 3.11+)', W / 2, 36.5, {align: 'center'});
+  doc.setFont('times', 'normal');
+  doc.setFontSize(9.8);
+  doc.text(`Student Name: ${STUDENT_NAME}   |   Student ID: ${STUDENT_ID}`, W / 2, 42.5, {align: 'center'});
 
   doc.setFont('times', 'bold');
   doc.setFontSize(11.5);
-  doc.text('1. Problem Solution Overview', M, 48);
+  doc.text('1. Problem Solution Overview', M, 51);
   doc.setFont('times', 'normal');
-  doc.setFontSize(10);
+  doc.setFontSize(9.8);
   const overview =
     'A modular Python 3.11+ Smart University Timetable Generator developed strictly according to CSE-301 Lab #12 specifications using only the Python standard library (zero third-party pip packages). It loads the official Fall 2026 UIT University Semester VI BS SE-A timetable (7 courses, 7 instructors, 8 rooms/labs, 20 weekly hours, 0 conflicts), generates conflict-free schedules via backtracking, validates manual edits, exports JSON/CSV/printable HTML, and validates Gemini AI-proposed edits through deterministic constraint checks.';
-  doc.text(doc.splitTextToSize(overview, CW), M, 53.5);
+  doc.text(doc.splitTextToSize(overview, CW), M, 56.5);
 
   doc.setFont('times', 'bold');
   doc.setFontSize(11.5);
-  doc.text('2. Functional Requirements Coverage', M, 80);
+  doc.text('2. Functional Requirements Coverage', M, 81);
 
   autoTable(doc, {
-    startY: 83,
+    startY: 84,
     margin: {left: M, right: M},
     theme: 'grid',
     headStyles: {
@@ -359,11 +503,11 @@ function buildLab12SolutionBytes(): Uint8Array {
     },
     bodyStyles: {
       font: 'times',
-      fontSize: 8.7,
+      fontSize: 8.6,
       textColor: [0, 0, 0],
       lineColor: [0, 0, 0],
       lineWidth: 0.25,
-      cellPadding: 1.9,
+      cellPadding: 1.85,
     },
     columnStyles: {0: {cellWidth: 18, fontStyle: 'bold'}, 1: {cellWidth: 42}, 2: {cellWidth: CW - 60}},
     head: [['ID', 'Requirement', 'Implementation']],
@@ -381,7 +525,7 @@ function buildLab12SolutionBytes(): Uint8Array {
     ],
   });
 
-  const y3 = (doc as unknown as {lastAutoTable: {finalY: number}}).lastAutoTable.finalY + 9;
+  const y3 = (doc as unknown as {lastAutoTable: {finalY: number}}).lastAutoTable.finalY + 8.5;
   doc.setFont('times', 'bold');
   doc.setFontSize(11.5);
   doc.text('3. Project Structure (Smart-Timetable-Generator/)', M, y3);
@@ -401,11 +545,11 @@ function buildLab12SolutionBytes(): Uint8Array {
     },
     bodyStyles: {
       font: 'times',
-      fontSize: 8.7,
+      fontSize: 8.6,
       textColor: [0, 0, 0],
       lineColor: [0, 0, 0],
       lineWidth: 0.25,
-      cellPadding: 1.9,
+      cellPadding: 1.85,
     },
     columnStyles: {0: {cellWidth: 56, font: 'courier', fontSize: 8}, 1: {cellWidth: CW - 56}},
     head: [['File / Folder', 'Description']],
@@ -589,14 +733,37 @@ async function copySelectedPages(
   target: PDFDocument,
   sourcePath: string,
   oneBasedPages: number[],
+  stampStudentInfo?: {nameY: number; idY: number},
 ): Promise<number> {
   const srcBytes = fs.readFileSync(sourcePath);
   const srcDoc = await PDFDocument.load(srcBytes, {ignoreEncryption: true});
   const indices = oneBasedPages.map((p) => p - 1);
   const copied = await target.copyPages(srcDoc, indices);
-  for (const page of copied) {
-    target.addPage(page);
+
+  let timesFont;
+  if (stampStudentInfo) {
+    timesFont = await target.embedFont(StandardFonts.TimesRoman);
   }
+
+  copied.forEach((page, idx) => {
+    if (idx === 0 && stampStudentInfo && timesFont) {
+      page.drawText(STUDENT_NAME, {
+        x: 312,
+        y: stampStudentInfo.nameY,
+        size: 11,
+        font: timesFont,
+        color: rgb(0, 0, 0),
+      });
+      page.drawText(STUDENT_ID, {
+        x: 312,
+        y: stampStudentInfo.idY,
+        size: 11,
+        font: timesFont,
+        color: rgb(0, 0, 0),
+      });
+    }
+    target.addPage(page);
+  });
   return copied.length;
 }
 
@@ -612,27 +779,28 @@ async function copyAllBytesPages(target: PDFDocument, pdfBytes: Uint8Array): Pro
 async function main() {
   const finalDoc = await PDFDocument.create();
   finalDoc.setTitle('CSE-301 Software Construction and Development - Labs 01-12 (Fall 2026)');
-  finalDoc.setAuthor('M. Arsalan Usmani (24SP-042-SE)');
+  finalDoc.setAuthor(`${STUDENT_NAME} (${STUDENT_ID})`);
   finalDoc.setSubject('UIT University CSE-301 Labs 01-12 Combined PDF');
 
-  // Starts directly with Lab 01 Title Page (no extra cover page)
+  // Labs 01-09 (filling missing Student Name & ID on Lab 07 and Lab 09)
   for (const spec of EXTRACTED_LABS) {
-    const count = await copySelectedPages(finalDoc, spec.source, spec.pages);
-    console.log(`Copied ${spec.label}: ${count} pages (lossless)`);
+    const count = await copySelectedPages(finalDoc, spec.source, spec.pages, spec.stampStudentInfo);
+    console.log(
+      `Copied ${spec.label}: ${count} pages${spec.stampStudentInfo ? ' (stamped Name & ID)' : ''}`,
+    );
   }
 
-  // Lab 11: generated UIT title page + matching Word-style GitHub Lab solution
+  // Lab 10: UIT-style title page + Student Portal solution & repo link
+  const lab10Count = await copyAllBytesPages(finalDoc, buildLab10Bytes());
+  console.log(`Added Lab 10: ${lab10Count} pages`);
+
+  // Lab 11: UIT-style title page + GitHub Lab solution with SCD-lab-file, Lab 10 & project links
   const lab11Count = await copyAllBytesPages(finalDoc, buildLab11Bytes());
   console.log(`Added Lab 11: ${lab11Count} pages`);
 
-  // Lab 12: original page 1 title page + matching Word-style Python solution
-  const lab12TitleCount = await copySelectedPages(
-    finalDoc,
-    'public/assets/aistudio/Lab_12_3279157d.pdf',
-    [1],
-  );
+  // Lab 12: mislabeled original title page (old page 104) REMOVED per user request
   const lab12SolCount = await copyAllBytesPages(finalDoc, buildLab12SolutionBytes());
-  console.log(`Added Lab 12: ${lab12TitleCount + lab12SolCount} pages`);
+  console.log(`Added Lab 12: ${lab12SolCount} pages (old page 104 removed)`);
 
   const finalBytes = await finalDoc.save();
   fs.mkdirSync(path.dirname(OUTPUT_PUBLIC), {recursive: true});

@@ -4,16 +4,15 @@
 **Student Name:** M. Arsalan Usmani  
 **Student ID:** 24SP-042-SE  
 **Program:** BS Software Engineering — Semester VI, Section A  
-**Labs Repository:** [https://github.com/arsalan360/SCD-lab-files](https://github.com/arsalan360/SCD-lab-files)  
+**All Labs Repository:** [https://github.com/arsalan360/SCD-lab-file](https://github.com/arsalan360/SCD-lab-file)  
+**Lab 10 Repository:** [https://github.com/arsalan360/lab-10-Uit-University-Portal](https://github.com/arsalan360/lab-10-Uit-University-Portal)  
 **Project Repository:** [https://github.com/arsalan360/google-drive-ai-enhanced](https://github.com/arsalan360/google-drive-ai-enhanced)
 
 ---
 
 ## Overview
 
-This repository contains the complete **CSE-301 Software Construction and Development** lab portfolio (Fall 2026), including individual lab manuals and solutions, a single combined submission PDF (each lab's title page immediately followed by its solution), the **Google Drive AI Enhanced** project reference, and the **Lab #12 Smart University Timetable Generator** implementation (pure Python 3 + optional interactive web preview).
-
-*(Note: Lab 10 was not included in the uploaded lab files.)*
+This repository stores the complete **CSE-301 Software Construction and Development** lab portfolio (Fall 2026): individual labs 01–12, the single combined submission PDF (title page followed by each lab's solution), the cloned **Lab 10 UIT University Student Portal**, the **Google Drive AI Enhanced** project reference, and the **Lab #12 Smart University Timetable Generator** (pure Python 3 + optional web preview).
 
 ---
 
@@ -30,6 +29,7 @@ This repository contains the complete **CSE-301 Software Construction and Develo
 | **Lab 07** | Concurrent Programming | Thread pause, process creation, thread vs process comparison, shared memory counter — Tasks 3–5 (`labs/Lab-07/`) |
 | **Lab 08** | Abstract Data Types (ADTs) | Matrix ADT, SparseMatrix ADT, and Two-Stack Undo/Redo Editor (`labs/Lab-08/`) |
 | **Lab 09** | Test-Driven Development & Unit Testing | Temperature Converter, String Utilities, `BankAccount`, and `ShoppingCart` with `unittest` (`labs/Lab-09/`) |
+| **Lab 10** | UIT University Student Portal | Cloned `lab-10-Uit-University-Portal` (UIT University 2050 Student Nexus, React + TypeScript) (`labs/Lab-10-UIT-University-Portal/`) |
 | **Lab 11** | Using GitHub | Repository creation, cloning, branching, commits, pull requests, merging, and repo links (`labs/Lab-11-GitHub/`) |
 | **Lab 12** | Smart University Timetable Generator | Pure Python 3.11+ timetable app, design docs, Fall 2026 dataset, AI validation & 13/13 unit tests (`Smart-Timetable-Generator/`) |
 
@@ -37,15 +37,15 @@ This repository contains the complete **CSE-301 Software Construction and Develo
 
 ## Combined Submission PDF
 
-- **File:** `labs/CSE-301_All_Labs_24SP-042-SE.pdf` (107 pages)
-- **Format:** Starts directly with **Lab 01 Title Page** — no extra cover page. Each lab's original title page is followed immediately by its solution pages. Generated **Lab 11** and **Lab 12** pages follow the exact **UIT University Word lab template** (white background, Times New Roman, black-bordered tables, plain light-gray code boxes, and `CSE-301 Software Construction and Development` footer).
+- **File:** `labs/CSE-301_All_Labs_24SP-042-SE.pdf` (108 pages)
+- **Format:** Starts directly with **Lab 01 Title Page** (no extra cover page). Missing **Student Name (`M. Arsalan Usmani`)** and **Student ID (`24SP-042-SE`)** fields are filled on **Lab 07** and **Lab 09** title pages. Includes **Lab 10** (UIT University Student Portal), **Lab 11** (Using GitHub with `SCD-lab-file`, Lab 10, and project links), and **Lab 12** (Smart University Timetable Generator, with the mislabeled extra title page removed). All generated pages match the official **UIT University Word lab template**.
 
 ---
 
 ## Repository Structure
 
 ```text
-SCD-lab-files/
+SCD-lab-file/
 ├── README.md                                   # Complete lab portfolio overview
 ├── project/
 │   └── google-drive-ai-enhanced/
@@ -67,6 +67,7 @@ SCD-lab-files/
 │   ├── Lab-07/Lab_07_24SP-042-SE.pdf
 │   ├── Lab-08/Lab_08_24SP-042-SE.pdf
 │   ├── Lab-09/Lab_09_24SP-042-SE.pdf
+│   ├── Lab-10-UIT-University-Portal/           # Cloned Lab 10 React + Vite project
 │   ├── Lab-11-GitHub/
 │   │   ├── Lab_11_GitHub_Manual.pdf
 │   │   └── README.md
@@ -80,49 +81,31 @@ SCD-lab-files/
 
 ## Setup & Execution Instructions
 
-### 1. Lab 12 — Python Smart University Timetable Generator (Recommended)
-Pure Python 3.11+ using only the standard library (no `pip install` required):
-
+### Lab 12 — Python Smart University Timetable Generator
 ```bash
 cd Smart-Timetable-Generator
-
-# Run the interactive CLI
-python3 -m src.main
-
-# Run all 13 unittest test cases
-python3 -m unittest discover -s tests -v
+python3 -m src.main                        # Interactive CLI
+python3 -m unittest discover -s tests -v   # Run all 13 unittest cases
 ```
-
-To enable live Gemini AI edit proposals in menu option `10`:
+Optional AI configuration for menu option `10`:
 ```bash
 export GEMINI_API_KEY="your-gemini-api-key"
 python3 -m src.main
 ```
 
-### 2. Optional Lab 12 Web Preview (Node.js)
+### Lab 10 — UIT University Student Portal
 ```bash
+cd labs/Lab-10-UIT-University-Portal
 npm install
 npm run dev
 ```
 
----
-
-## AI Feature & Validation Note (Lab 12)
-
-- **AI Layer (`src/ai_assistant.py`):** Sends natural-language edit requests (e.g., *"Move CSE-301 to Thursday morning"*) and live dataset context to the Gemini Interactions API using the `GEMINI_API_KEY` environment variable (no secrets hardcoded).
-- **Deterministic Validation Rule:** AI suggestions are never applied blindly. Every proposed edit passes through `review_ai_change()` → `validate_proposed_edit()`, checking instructor/room/section overlaps, partial interval overlaps, instructor availability, room capacity, and room type. Conflicting proposals are automatically flagged `[BLOCKED]` and rejected; valid proposals require user confirmation.
-
----
-
-## Git & GitHub Workflow (Lab 11)
-
+### Git & GitHub Workflow (Lab 11)
 ```bash
-git clone https://github.com/arsalan360/SCD-lab-files.git
-cd SCD-lab-files
+git clone https://github.com/arsalan360/SCD-lab-file.git
+cd SCD-lab-file
 git checkout -b add-all-labs
 git add .
 git commit -m "Add CSE-301 Labs 01-12, combined PDF, and project folder"
 git push --set-upstream origin add-all-labs
 ```
-
-Open a Pull Request on GitHub (`base: main` ← `compare: add-all-labs`), merge it, then run `git checkout main && git pull origin main`.

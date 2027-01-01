@@ -1,0 +1,6 @@
+{
+  "name": "UIT University 2050 Student Nexus",
+  "description": "Next-generation quantum-era academic operating system and redesigned student portal for UIT University.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
